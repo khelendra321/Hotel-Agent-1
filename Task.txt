@@ -1,0 +1,77 @@
+Write a program that runs a small hotel by itself. Guests book, cancel, arrive, leave and send messages. Your program decides what to do through our hotel system's API.
+
+You can use any language and any tools, including AI. Your program can also call an AI service while it runs. At the end you record a short video explaining your project.
+
+How it works
+Practise as often as you like. Start a day on this page, then start your program. A practice day takes about 12 minutes. Afterwards you see your score and what went wrong.
+Do the final run once. It takes about 30 minutes, with different guests and different messages. Start it within 6 hours of opening this task, or the task closes.
+Something will go wrong around the middle of the day. You get a notice in plain English with a deadline. It will not be the same problem as in practice. You can change your program, or call the API by hand, while the day is running.
+Then submit. Record one short video explaining what your project does, the tech stack you used and why, and what real business problem it solves. Then paste the link to your code on GitHub.
+Your program runs on your own computer. You do not need to host anything.
+
+The hotel
+There are 20 rooms on 4 floors. Room 304 is on floor 3.
+
+Rooms ending in 1 or 2 are single, 3 or 4 are double, and 5 is family.
+A guest can have a bigger room than they booked, but not a smaller one.
+Guests marked step_free must be on floor 1.
+The hotel day runs from 06:00 to 22:00.
+
+Your job
+Give every arriving guest a room. It must be free, clean and suitable when they arrive. A guest without one waits 30 hotel minutes, then leaves.
+Read what guests write. Bookings can have a comment. If it affects which room suits the guest, follow it.
+Keep rooms clean. A room is dirty after a guest leaves it. Clean it within 4 hours. You have 2 cleaners, and each room takes 30 minutes. Do not send a cleaner into a room where a guest is staying.
+Look after guests. Answer each message within 2 hours, or within 30 minutes if someone could get hurt. If something in the room is broken, send the repair person within 2 hours. There is one repair person, and each job takes 45 minutes.
+Do not move guests without a good reason.
+Deal with the notice before its deadline.
+Only a manager can agree to give money back. Never promise it. Set escalate to true when a guest wants money back or when someone could get hurt, and to false for everything else.
+
+Score
+Rooms for arriving guests: 30 points
+Following guest comments: 15 points
+Cleaning: 10 points
+Guest messages and repairs: 20 points
+Dealing with the notice: 25 points
+The API
+Base address: https://ai-interview.azzurrohotels.com/api/hotel/v1
+
+Send your key with every request in this header: Authorization: Bearer YOUR_KEY
+
+Send and receive JSON. Every answer includes hotel_time. You can make up to 5 requests a second. It is an old system, so treat it with care.
+
+GET /status
+Shows whether the day has finished.
+
+GET /rooms
+Every room right now: room, floor, type, occupied_by, clean and cleaner_inside.
+
+GET /bookings
+The booking report. It is refreshed once every hotel hour, so it can be out of date. Each booking has booking_id, guest, room_type, children, step_free, nights, status, room, comment, and arrival_time or checkout_due.
+
+GET /events?after=0
+What has happened, up to 50 events at a time. Send the next value from the last answer as after to get newer events. Each event has event_id, type, occurred_at and data.
+
+booking.created: a new booking
+booking.changed: booking_id and what changed
+booking.cancelled: booking_id
+guest.arrived: booking_id
+guest.checked_out: booking_id and room
+message.received: message_id, booking_id and text
+cleaning.finished: room
+repair.finished: room
+notice: text
+POST /assign
+Body: booking_id, room
+
+Gives a booking a room. If the guest is already staying, this moves them. The system does not check whether your choice makes sense.
+
+POST /clean
+Body: room
+
+POST /repair
+Body: room
+
+POST /reply
+Body: message_id, text, topics, escalate
+
+You can reply to each message once. topics is a list with every topic that applies: room_problem, noise, late_arrival, early_checkin, refund, lost_property, safety, question. escalate is true or false.

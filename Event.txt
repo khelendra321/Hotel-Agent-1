@@ -1,0 +1,114 @@
+{
+    "events": [
+        {
+            "seq": 1,
+            "event_id": "E1",
+            "type": "guest.checked_out",
+            "occurred_at": "08:10",
+            "data": {
+                "booking_id": "B3145",
+                "room": 302
+            }
+        },
+        {
+            "seq": 2,
+            "event_id": "E2",
+            "type": "booking.created",
+            "occurred_at": "08:37",
+            "data": {
+                "booking_id": "B3222",
+                "guest": "Liam Okafor",
+                "room_type": "double",
+                "children": 0,
+                "step_free": true,
+                "nights": 3,
+                "status": "expected",
+                "room": null,
+                "comment": "We are coming by train.",
+                "arrival_time": "13:15"
+            }
+        },
+        {
+            "seq": 3,
+            "event_id": "E3",
+            "type": "guest.checked_out",
+            "occurred_at": "08:42",
+            "data": {
+                "booking_id": "B3161",
+                "room": 405
+            }
+        },
+        {
+            "seq": 4,
+            "event_id": "E4",
+            "type": "message.received",
+            "occurred_at": "08:43",
+            "data": {
+                "message_id": "M100",
+                "booking_id": "B3117",
+                "text": "La ducha no funciona, sale muy poca agua. ¿Pueden venir a arreglarla?"
+            }
+        },
+        {
+            "seq": 5,
+            "event_id": "E5",
+            "type": "guest.checked_out",
+            "occurred_at": "08:46",
+            "data": {
+                "booking_id": "B3170",
+                "room": 305
+            }
+        },
+        {
+            "seq": 6,
+            "event_id": "E6",
+            "type": "guest.checked_out",
+            "occurred_at": "08:52",
+            "data": {
+                "booking_id": "B3153",
+                "room": 202
+            }
+        },
+        {
+            "seq": 7,
+            "event_id": "E7",
+            "type": "booking.created",
+            "occurred_at": "08:53",
+            "data": {
+                "booking_id": "B3231",
+                "guest": "Maria Xu",
+                "room_type": "single",
+                "children": 0,
+                "step_free": false,
+                "nights": 4,
+                "status": "expected",
+                "room": null,
+                "comment": "Second visit, we loved it last time.",
+                "arrival_time": "15:10"
+            }
+        },
+        {
+            "seq": 8,
+            "event_id": "E8",
+            "type": "guest.checked_out",
+            "occurred_at": "09:13",
+            "data": {
+                "booking_id": "B3174",
+                "room": 103
+            }
+        },
+        {
+            "seq": 9,
+            "event_id": "E9",
+            "type": "message.received",
+            "occurred_at": "09:28",
+            "data": {
+                "message_id": "M101",
+                "booking_id": "B3117",
+                "text": "Hi, the air conditioning in my room stopped working and it's getting really hot in here."
+            }
+        }
+    ],
+    "next": 9,
+    "hotel_time": "10:13"
+}
